@@ -18,6 +18,9 @@ A comprehensive, beginner-to-advanced reference guide for the most essential Git
 7. [Stashing (Saving Work Temporarily)](#7-stashing)
 8. [Viewing History & Logs](#8-viewing-history--logs)
 9. [Advanced Operations (Rebase & Cherry-pick)](#9-advanced-operations)
+10. Git Bisect (Finding Bugs)
+11. Git Worktree (Multiple Working Directories)
+12. Git Aliases (Command Shortcuts)
 
 ---
 
@@ -143,6 +146,77 @@ Investigating what happened and when.
 | `git cherry-pick <commit-hash>` | Copies a specific commit from one branch and applies it to your current branch. |
 | `git tag -a v1.0 -m "Version 1.0"` | Creates an annotated tag for a release. |
 | `git push origin --tags` | Pushes all local tags to the remote repository. |
+
+---
+
+10. 🔎 Git Bisect (Finding Bugs)
+
+Use Git Bisect to find the commit that introduced a bug by performing a binary search through commit history.
+
+Command| Description
+"git bisect start"| Starts the bisect process.
+"git bisect bad"| Marks the current commit as having a bug.
+"git bisect good <commit-hash>"| Marks a known working commit.
+"git bisect reset"| Ends bisect and returns to the original branch.
+
+Example workflow:
+
+git bisect start
+git bisect bad
+git bisect good abc123
+# Test the commit Git checks out
+git bisect good  # If it works
+git bisect bad   # If it has the bug
+git bisect reset
+
+Use case: Finding the exact commit that caused an application to stop working.
+
+---
+
+11. 🌳 Git Worktree (Multiple Working Directories)
+
+Git Worktree allows you to work on multiple branches simultaneously without repeatedly switching branches.
+
+Command| Description
+"git worktree list"| Lists all working directories.
+"git worktree add <path> <branch>"| Creates a working directory for an existing branch.
+"git worktree add -b <branch> <path>"| Creates a new branch and working directory.
+"git worktree remove <path>"| Removes a working directory.
+"git worktree prune"| Removes stale worktree references.
+
+Example:
+
+git worktree add -b hotfix ../hotfix
+git worktree list
+git worktree remove ../hotfix
+
+Use case: Fixing an urgent bug in another branch while keeping your current project work untouched.
+
+---
+
+12. ⚡ Git Aliases (Command Shortcuts)
+
+Git Aliases allow you to create shortcuts for frequently used Git commands.
+
+Command| Description
+"git config --global alias.st status"| Creates a shortcut for git status.
+"git config --global alias.co checkout"| Creates a shortcut for git checkout.
+"git config --global alias.br branch"| Creates a shortcut for git branch.
+"git config --global alias.cm "commit -m""| Creates a shortcut for git commit -m.
+
+Example:
+
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+
+Now you can use:
+
+git st
+git co main
+git br
+
+Use case: Saving time by using shorter commands for frequently performed Git operations.
 
 ---
 
